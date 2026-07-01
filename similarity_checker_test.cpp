@@ -28,3 +28,7 @@ TEST_F(SimilarityFixture, testLengthZeroScore) {
 TEST_F(SimilarityFixture, testPartialScore1) {
 	getLengthScore("AAABB", "BAA", 20);
 }
+
+TEST_F(SimilarityFixture, testPartialScore2) {
+	getLengthScore("AA", "AAE", 30);
+}
