@@ -26,7 +26,9 @@ public:
 
 	int calcLengthScore(const int& gap, const int& minLength)
 	{
-		int score = MAX_SCORE - (gap * MAX_SCORE / minLength);
-		return score;
+		const double maxScore = static_cast<double>(MAX_SCORE);
+		double score = static_cast<double>(gap) * maxScore;
+		score /= static_cast<double>(minLength);
+		return static_cast<int>(maxScore - score);
 	}
 };
