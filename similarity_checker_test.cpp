@@ -1,4 +1,17 @@
+#include <string>
+
 #include "gmock/gmock.h"
 #include "similarity_checker.cpp"
 
+using std::string;
 using namespace testing;
+
+TEST(TestSimilarityChecker, testLengthMaxScore) {
+	SimilarityChecker checker;
+	string a = "ASD";
+	string b = "DSA";
+	int expect = 60;
+	int actual = checker.checkLength(a, b);
+
+	EXPECT_EQ(expect, actual);
+}
