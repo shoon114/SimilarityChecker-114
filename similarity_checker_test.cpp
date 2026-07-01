@@ -15,3 +15,13 @@ TEST(TestSimilarityChecker, testLengthMaxScore) {
 
 	EXPECT_EQ(expect, actual);
 }
+
+TEST(TestSimilarityChecker, testLengthZeroScore) {
+	SimilarityChecker checker;
+	string a = "A";
+	string b = "BB";
+	int expect = 0;
+	int actual = checker.checkLength(a, b);
+
+	EXPECT_EQ(expect, actual);
+}
