@@ -6,19 +6,19 @@ class SimilarityChecker {
 public:
 	static const int MAX_SCORE = 60;
 
-	int checkLength(const string& answer, const string& word) {
-		if (answer.length() == word.length()) return MAX_SCORE;
+	int checkLength(const string& leftWord, const string& rightWord) {
+		if (leftWord.length() == rightWord.length()) return MAX_SCORE;
 
-		int aLength = answer.length();
-		int bLength = word.length();
+		int leftWordLength = leftWord.length();
+		int rightWordLength = rightWord.length();
 		int minLength, gap;
-		if (aLength > bLength) {
-			minLength = bLength;
-			gap = aLength - bLength;
+		if (leftWordLength > rightWordLength) {
+			minLength = rightWordLength;
+			gap = leftWordLength - rightWordLength;
 		}
 		else {
-			minLength = aLength;
-			gap = bLength - aLength;
+			minLength = leftWordLength;
+			gap = rightWordLength - leftWordLength;
 		}
 
 		return calcLengthScore(gap, minLength);
