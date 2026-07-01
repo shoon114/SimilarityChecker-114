@@ -21,6 +21,11 @@ public:
 			gap = bLength - aLength;
 		}
 
+		return calcLengthScore(gap, minLength);
+	}
+
+	int calcLengthScore(const int& gap, const int& minLength)
+	{
 		int score = MAX_SCORE - (gap * MAX_SCORE / minLength);
 		return score;
 	}
