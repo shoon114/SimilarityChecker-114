@@ -25,3 +25,13 @@ TEST(TestSimilarityChecker, testLengthZeroScore) {
 
 	EXPECT_EQ(expect, actual);
 }
+
+TEST(TestSimilarityChecker, testPartialScore1) {
+	SimilarityChecker checker;
+	string a = "AAABB";
+	string b = "BAA";
+	int expect = 20;
+	int actual = checker.checkLength(a, b);
+
+	EXPECT_EQ(expect, actual);
+}
